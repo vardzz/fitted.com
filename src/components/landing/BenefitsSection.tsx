@@ -16,11 +16,11 @@ function PillarStripes({ index }: { index: number }) {
         >
           <g transform="translate(100, 155) rotate(-34)">
             {/* Top thin line */}
-            <line x1="-300" y1="-28" x2="300" y2="-28" stroke="#111111" strokeWidth="2.5" />
+            <line className="pillar-stripe-line" x1="-300" y1="-28" x2="300" y2="-28" strokeWidth="2.5" />
             {/* Center thick band */}
-            <line x1="-300" y1="0" x2="300" y2="0" stroke="#111111" strokeWidth="26" />
+            <line className="pillar-stripe-line" x1="-300" y1="0" x2="300" y2="0" strokeWidth="26" />
             {/* Bottom thin line */}
-            <line x1="-300" y1="28" x2="300" y2="28" stroke="#111111" strokeWidth="2.5" />
+            <line className="pillar-stripe-line" x1="-300" y1="28" x2="300" y2="28" strokeWidth="2.5" />
           </g>
         </svg>
       );
@@ -34,15 +34,15 @@ function PillarStripes({ index }: { index: number }) {
         >
           <g transform="translate(100, 148) rotate(-34)">
             {/* Top thin line 1 */}
-            <line x1="-300" y1="-42" x2="300" y2="-42" stroke="#111111" strokeWidth="2" />
+            <line className="pillar-stripe-line" x1="-300" y1="-42" x2="300" y2="-42" strokeWidth="2" />
             {/* Top thin line 2 */}
-            <line x1="-300" y1="-30" x2="300" y2="-30" stroke="#111111" strokeWidth="2" />
+            <line className="pillar-stripe-line" x1="-300" y1="-30" x2="300" y2="-30" strokeWidth="2" />
             {/* Center very thick band */}
-            <line x1="-300" y1="0" x2="300" y2="0" stroke="#111111" strokeWidth="38" />
+            <line className="pillar-stripe-line" x1="-300" y1="0" x2="300" y2="0" strokeWidth="38" />
             {/* Bottom line 1 */}
-            <line x1="-300" y1="32" x2="300" y2="32" stroke="#111111" strokeWidth="3.5" />
+            <line className="pillar-stripe-line" x1="-300" y1="32" x2="300" y2="32" strokeWidth="3.5" />
             {/* Bottom thin line 2 */}
-            <line x1="-300" y1="44" x2="300" y2="44" stroke="#111111" strokeWidth="2" />
+            <line className="pillar-stripe-line" x1="-300" y1="44" x2="300" y2="44" strokeWidth="2" />
           </g>
         </svg>
       );
@@ -56,13 +56,13 @@ function PillarStripes({ index }: { index: number }) {
         >
           <g transform="translate(100, 142) rotate(-34)">
             {/* Top thin line 1 */}
-            <line x1="-300" y1="-38" x2="300" y2="-38" stroke="#111111" strokeWidth="2" />
+            <line className="pillar-stripe-line" x1="-300" y1="-38" x2="300" y2="-38" strokeWidth="2" />
             {/* Top thin line 2 */}
-            <line x1="-300" y1="-26" x2="300" y2="-26" stroke="#111111" strokeWidth="2" />
+            <line className="pillar-stripe-line" x1="-300" y1="-26" x2="300" y2="-26" strokeWidth="2" />
             {/* Center thick band */}
-            <line x1="-300" y1="0" x2="300" y2="0" stroke="#111111" strokeWidth="34" />
+            <line className="pillar-stripe-line" x1="-300" y1="0" x2="300" y2="0" strokeWidth="34" />
             {/* Bottom line */}
-            <line x1="-300" y1="30" x2="300" y2="30" stroke="#111111" strokeWidth="3.5" />
+            <line className="pillar-stripe-line" x1="-300" y1="30" x2="300" y2="30" strokeWidth="3.5" />
           </g>
         </svg>
       );
@@ -77,15 +77,15 @@ function PillarStripes({ index }: { index: number }) {
         >
           <g transform="translate(100, 155) rotate(-34)">
             {/* Top thin line 1 */}
-            <line x1="-300" y1="-34" x2="300" y2="-34" stroke="#111111" strokeWidth="2" />
+            <line className="pillar-stripe-line" x1="-300" y1="-34" x2="300" y2="-34" strokeWidth="2" />
             {/* Top thin line 2 */}
-            <line x1="-300" y1="-23" x2="300" y2="-23" stroke="#111111" strokeWidth="2" />
+            <line className="pillar-stripe-line" x1="-300" y1="-23" x2="300" y2="-23" strokeWidth="2" />
             {/* Center thick band */}
-            <line x1="-300" y1="0" x2="300" y2="0" stroke="#111111" strokeWidth="28" />
+            <line className="pillar-stripe-line" x1="-300" y1="0" x2="300" y2="0" strokeWidth="28" />
             {/* Bottom line 1 */}
-            <line x1="-300" y1="27" x2="300" y2="27" stroke="#111111" strokeWidth="2.5" />
+            <line className="pillar-stripe-line" x1="-300" y1="27" x2="300" y2="27" strokeWidth="2.5" />
             {/* Bottom line 2 */}
-            <line x1="-300" y1="38" x2="300" y2="38" stroke="#111111" strokeWidth="2" />
+            <line className="pillar-stripe-line" x1="-300" y1="38" x2="300" y2="38" strokeWidth="2" />
           </g>
         </svg>
       );
@@ -149,11 +149,12 @@ export default function BenefitsSection() {
         {pillars.map((pillar, idx) => {
           const Icon = pillar.icon;
           const isHovered = hoveredIdx === idx;
+          const isOtherCollapsed = hoveredIdx !== null && !isHovered;
 
           return (
             <div
               key={pillar.num}
-              className={`benefit-pillar ${isHovered ? "is-expanded" : "is-collapsed"}`}
+              className={`benefit-pillar ${isHovered ? "is-expanded" : "is-collapsed"} ${isOtherCollapsed ? "is-other-blue" : ""}`}
               onMouseEnter={() => setHoveredIdx(idx)}
               onClick={() => setHoveredIdx(isHovered ? null : idx)}
               role="region"
@@ -167,7 +168,7 @@ export default function BenefitsSection() {
                 </span>
               </div>
 
-              {/* Hovered State: Full Details */}
+              {/* Hovered State: Full Details (Pre-sized to eliminate line wrapping reflow) */}
               <div className="pillar-expanded-view" aria-hidden={!isHovered}>
                 <div className="pillar-top">
                   <div className="pillar-icon-box">
