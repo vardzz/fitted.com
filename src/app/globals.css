@@ -2644,43 +2644,65 @@ input, textarea {
 }
 
 /* =========================================================================
-   BENEFITS SECTION (Four Pillars)
+   BENEFITS SECTION (Interactive Architectural Pillars)
    ========================================================================= */
 
-.benefits-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
+.benefits-pillars-deck {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  min-height: 400px;
+  align-items: stretch;
 }
 
-.benefit-card {
+.benefit-pillar {
+  position: relative;
+  flex: 1;
   background: #ffffff;
   border: 1px solid #e5e5e5;
-  border-radius: 14px;
-  padding: 28px 24px;
+  border-radius: 16px;
+  padding: 30px 24px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: space-between;
+  overflow: hidden;
+  cursor: pointer;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 4px 16px -4px rgba(0, 0, 0, 0.04);
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  transition: flex 380ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 220ms ease,
+              box-shadow 260ms ease,
+              transform 220ms ease;
+  user-select: none;
 }
 
-.benefit-card:hover {
-  transform: translateY(-2px);
+/* Hover & Expansion States */
+.benefit-pillar.is-expanded {
+  flex: 2.8;
   border-color: #111111;
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.07);
+  box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.02);
+  transform: translateY(-2px);
 }
 
-.benefit-card-header {
+.benefit-pillar.is-compressed {
+  flex: 0.72;
+  opacity: 0.85;
+}
+
+.benefit-pillar:hover {
+  border-color: #111111;
+}
+
+/* Pillar Top Header */
+.pillar-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 4px;
+  margin-bottom: 24px;
 }
 
-.benefit-icon-box {
-  width: 40px;
-  height: 40px;
+.pillar-icon-box {
+  width: 42px;
+  height: 42px;
   border-radius: 10px;
   background: #f8f8f7;
   border: 1px solid #e5e5e5;
@@ -2688,30 +2710,123 @@ input, textarea {
   align-items: center;
   justify-content: center;
   color: #111111;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
 }
 
-.benefit-pill {
+.benefit-pillar.is-expanded .pillar-icon-box,
+.benefit-pillar:hover .pillar-icon-box {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+.pillar-pill {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   color: #888888;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
-.benefit-card-title {
+.benefit-pillar.is-expanded .pillar-pill {
+  color: #111111;
+}
+
+/* Pillar Body */
+.pillar-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.pillar-title {
   font-family: var(--font-manrope);
-  font-size: 16.5px;
+  font-size: 18px;
   font-weight: 700;
   color: #111111;
+  line-height: 1.3;
   letter-spacing: -0.015em;
+  transition: font-size 200ms ease;
 }
 
-.benefit-card-desc {
-  font-size: 14px;
+.pillar-desc-wrap {
+  overflow: hidden;
+  transition: max-height 360ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 300ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pillar-desc {
+  font-size: 14.5px;
   font-weight: 500;
   color: #66666b;
   line-height: 1.55;
+  margin-top: 6px;
+}
+
+.pillar-highlight-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #111111;
+  margin-top: 14px;
+  width: fit-content;
+}
+
+/* Resting vs Hovered Transitions */
+.benefits-pillars-deck:not(:has(.is-expanded)) .pillar-desc-wrap {
+  max-height: 180px;
+  opacity: 0.8;
+  transform: translateY(0);
+}
+
+.benefit-pillar.is-compressed .pillar-desc-wrap {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.benefit-pillar.is-expanded .pillar-desc-wrap {
+  max-height: 250px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Pillar Footer Watermark */
+.pillar-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.pillar-number-watermark {
+  font-family: var(--font-manrope);
+  font-size: 42px;
+  font-weight: 800;
+  color: rgba(17, 17, 17, 0.05);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color 240ms ease, transform 240ms ease;
+}
+
+.benefit-pillar.is-expanded .pillar-number-watermark {
+  color: rgba(17, 17, 17, 0.12);
+  transform: scale(1.08);
 }
 
 /* =========================================================================
@@ -2872,9 +2987,27 @@ input, textarea {
     transform: rotate(90deg);
     margin: 4px auto;
   }
-  .how-steps-grid,
-  .benefits-grid {
+  .how-steps-grid {
     grid-template-columns: 1fr;
+  }
+  .benefits-pillars-deck {
+    flex-direction: column;
+    min-height: auto;
+    gap: 12px;
+  }
+  .benefit-pillar,
+  .benefit-pillar.is-compressed,
+  .benefit-pillar.is-expanded {
+    flex: auto;
+  }
+  .benefit-pillar.is-compressed .pillar-desc-wrap {
+    max-height: 0;
+    opacity: 0;
+  }
+  .benefit-pillar.is-expanded .pillar-desc-wrap,
+  .benefits-pillars-deck:not(:has(.is-expanded)) .pillar-desc-wrap {
+    max-height: 250px;
+    opacity: 1;
   }
 }
 

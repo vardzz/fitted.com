@@ -1,27 +1,43 @@
-import React from "react";
-import { SlidersHorizontal, Layers, ShieldCheck, RefreshCw } from "lucide-react";
+"use client";
+
+import React, { useState } from "react";
+import { SlidersHorizontal, Layers, ShieldCheck, RefreshCw, ArrowUpRight } from "lucide-react";
 
 export default function BenefitsSection() {
-  const benefits = [
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+
+  const pillars = [
     {
+      num: "01",
+      tag: "Pillar 01",
       icon: RefreshCw,
       title: "Stop rewriting for every application",
       desc: "Maintain one comprehensive source CV. Whenever you apply for a new opportunity, tailor a dedicated version in under five seconds.",
+      highlight: "1 master CV → tailored roles",
     },
     {
+      num: "02",
+      tag: "Pillar 02",
       icon: SlidersHorizontal,
       title: "Put relevant experience first",
       desc: "Recruiters scan in six seconds. Fitted prioritizes the specific frameworks, metrics, and achievements that match your target role.",
+      highlight: "Role-calibrated priority ranking",
     },
     {
+      num: "03",
+      tag: "Pillar 03",
       icon: Layers,
       title: "Strict 1-page Harvard layout",
       desc: "Mathematical 56-line budgeting guarantees your resume fits cleanly onto one page without font squishing or broken page margins.",
+      highlight: "Guaranteed 56-line budget limit",
     },
     {
+      num: "04",
+      tag: "Pillar 04",
       icon: ShieldCheck,
       title: "Stay truthful — zero hallucinations",
       desc: "Unlike generic generative AI tools, Fitted uses deterministic ranking. Every single bullet and skill is verified verbatim from your input.",
+      highlight: "100% verbatim source verification",
     },
   ];
 
@@ -37,19 +53,48 @@ export default function BenefitsSection() {
         </p>
       </div>
 
-      <div className="benefits-grid">
-        {benefits.map((b, idx) => {
-          const Icon = b.icon;
+      <div
+        className="benefits-pillars-deck"
+        onMouseLeave={() => setHoveredIdx(null)}
+      >
+        {pillars.map((pillar, idx) => {
+          const Icon = pillar.icon;
+          const isHovered = hoveredIdx === idx;
+          const isAnyHovered = hoveredIdx !== null;
+
           return (
-            <div key={idx} className="benefit-card">
-              <div className="benefit-card-header">
-                <div className="benefit-icon-box">
-                  <Icon size={20} strokeWidth={2} />
+            <div
+              key={pillar.num}
+              className={`benefit-pillar ${isHovered ? "is-expanded" : ""} ${
+                isAnyHovered && !isHovered ? "is-compressed" : ""
+              }`}
+              onMouseEnter={() => setHoveredIdx(idx)}
+              onClick={() => setHoveredIdx(isHovered ? null : idx)}
+              role="region"
+              aria-expanded={isHovered}
+            >
+              <div className="pillar-top">
+                <div className="pillar-icon-box">
+                  <Icon size={19} strokeWidth={2} />
                 </div>
-                <span className="benefit-pill">Pillar 0{idx + 1}</span>
+                <span className="pillar-pill">{pillar.tag}</span>
               </div>
-              <h3 className="benefit-card-title">{b.title}</h3>
-              <p className="benefit-card-desc">{b.desc}</p>
+
+              <div className="pillar-body">
+                <h3 className="pillar-title">{pillar.title}</h3>
+
+                <div className="pillar-desc-wrap">
+                  <p className="pillar-desc">{pillar.desc}</p>
+                  <div className="pillar-highlight-tag">
+                    <ArrowUpRight size={13} strokeWidth={2} />
+                    <span>{pillar.highlight}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pillar-footer">
+                <span className="pillar-number-watermark">{pillar.num}</span>
+              </div>
             </div>
           );
         })}
