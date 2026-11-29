@@ -25,7 +25,7 @@ export default function HeroSection() {
       <div className="landing-hero-inner">
         {/* Clean Manrope Headline (No italics) */}
         <h1 className="landing-hero-title">
-          Your CV, cut to fit the role.
+          Cut to fit.
         </h1>
 
         {/* Clean Subtitle without emdash */}
