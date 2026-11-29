@@ -14,8 +14,8 @@ export default function HowItWorksSection() {
       num: "02",
       icon: Target,
       title: "Choose your target role",
-      desc: "Tell Fitted which job you are targeting. Choose from pre-calibrated engineering and data roles or enter a custom position.",
-      badge: "Targeted Priority",
+      desc: "Tell Fitted which job you want your resume to focus on. Select an engineering or data role or input a custom position.",
+      badge: "Role Focused",
     },
     {
       num: "03",
@@ -28,15 +28,30 @@ export default function HowItWorksSection() {
 
   return (
     <section id="how-it-works" className="landing-section">
-      <div className="landing-section-header">
-        <span className="landing-section-tag">03 — How It Works</span>
-        <h2 className="landing-section-title">
-          Three steps to a tailored resume.
+      <div className="landing-section-header how-section-header">
+        <div className="how-signature-stepper" aria-hidden="true">
+          <span className="how-step-node">
+            <span className="node-num">01</span>
+            <span className="node-text">Upload</span>
+          </span>
+          <span className="how-step-connector" />
+          <span className="how-step-node">
+            <span className="node-num">02</span>
+            <span className="node-text">Target</span>
+          </span>
+          <span className="how-step-connector" />
+          <span className="how-step-node">
+            <span className="node-num">03</span>
+            <span className="node-text">Download</span>
+          </span>
+        </div>
+
+        <h2 className="how-signature-title">
+          Three steps. <span className="how-title-box">Zero guesswork.</span>
         </h2>
         <p className="landing-section-subtitle">
-          No complicated setup, no subscription walls, and no fabricated
-          content. A predictable, deterministic pipeline from raw CV to
-          job-ready resume.
+          No complicated setup or subscription walls. A predictable, deterministic
+          pipeline from raw CV to job-ready resume.
         </p>
       </div>
 
@@ -49,11 +64,9 @@ export default function HowItWorksSection() {
                 <span className="how-step-number">{step.num}</span>
                 <span className="how-step-badge">{step.badge}</span>
               </div>
-
               <div className="how-step-icon-wrapper">
-                <Icon size={22} className="how-step-icon" />
+                <Icon size={20} strokeWidth={2} />
               </div>
-
               <h3 className="how-step-title">{step.title}</h3>
               <p className="how-step-desc">{step.desc}</p>
             </div>

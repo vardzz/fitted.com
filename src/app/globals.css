@@ -2252,44 +2252,70 @@ input, textarea {
    PROOF SECTION (Before / After Real Transformation)
    ========================================================================= */
 
-.proof-role-tabs {
+.proof-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 40px auto;
+}
+
+.proof-signature-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 6px;
+  padding: 4px 14px;
   background: #ffffff;
   border: 1px solid #e5e5e5;
   border-radius: 9999px;
-  margin-top: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-}
-
-.proof-role-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: #888888;
-  padding-left: 10px;
-}
-
-.proof-role-btn {
-  border: none;
-  background: transparent;
-  padding: 6px 14px;
-  font-size: 12.5px;
-  font-weight: 600;
-  border-radius: 9999px;
-  color: #66666b;
-  cursor: pointer;
-  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.proof-role-btn:hover {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
   color: #111111;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
-.proof-role-btn.active {
+.proof-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: #111111;
-  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.15);
+}
+
+.proof-signature-title {
+  font-family: var(--font-manrope);
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.proof-title-from {
+  color: #8c8c92;
+  font-weight: 600;
+}
+
+.proof-title-arrow {
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85em;
+  opacity: 0.6;
+}
+
+.proof-title-to {
+  color: #111111;
+  font-weight: 800;
 }
 
 .proof-comparison-container {
@@ -2330,38 +2356,33 @@ input, textarea {
   box-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.07);
 }
 
-.proof-col-header {
+.proof-col-header-clean {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
   padding-bottom: 12px;
+  margin-bottom: 14px;
   border-bottom: 1px solid #f0f0f0;
 }
 
-.proof-col-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.proof-col-label {
   font-size: 13px;
   font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #66666b;
+}
+
+.proof-col-label.active {
   color: #111111;
 }
 
-.proof-col-badge.active {
-  color: #1677f8;
-}
-
-.proof-col-meta {
+.proof-col-sub {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 11px;
   color: #888888;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 
-.proof-col-meta.accent {
+.proof-col-sub.accent {
   color: #1677f8;
   font-weight: 600;
 }
@@ -2486,29 +2507,6 @@ input, textarea {
   line-height: 1.4;
 }
 
-.proof-doc-tagline {
-  margin-top: 14px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 11.5px;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.proof-doc-tagline.warning {
-  background: #fff8eb;
-  color: #b45309;
-  border: 1px solid #fde68a;
-}
-
-.proof-doc-tagline.success {
-  background: #f0fdf4;
-  color: #15803d;
-  border: 1px solid #bbf7d0;
-}
-
 .proof-footnote {
   margin-top: 16px;
   text-align: center;
@@ -2520,6 +2518,79 @@ input, textarea {
 /* =========================================================================
    HOW IT WORKS SECTION (Three Simple Steps)
    ========================================================================= */
+
+.how-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 44px auto;
+}
+
+.how-signature-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 9999px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.how-step-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #111111;
+}
+
+.node-num {
+  font-weight: 700;
+  color: #111111;
+  background: #f4f4f5;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.node-text {
+  font-weight: 600;
+  color: #66666b;
+}
+
+.how-step-connector {
+  width: 14px;
+  height: 1px;
+  background: #d4d4d8;
+}
+
+.how-signature-title {
+  font-family: var(--font-manrope);
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  color: #111111;
+}
+
+.how-title-box {
+  display: inline-block;
+  background: #ffffff;
+  border: 1.5px solid #111111;
+  border-radius: 8px;
+  padding: 1px 12px;
+  margin-left: 6px;
+  box-shadow: 3px 3px 0px #111111;
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: -0.02em;
+}
 
 .how-steps-grid {
   display: grid;
@@ -2600,6 +2671,63 @@ input, textarea {
    BENEFITS SECTION (Four Pillars)
    ========================================================================= */
 
+.benefits-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 44px auto;
+}
+
+.benefits-signature-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #111111;
+  margin-bottom: 16px;
+}
+
+.spec-bracket {
+  color: #888888;
+  font-weight: 400;
+}
+
+.spec-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #1677f8;
+}
+
+.spec-text {
+  color: #111111;
+}
+
+.benefits-signature-title {
+  font-family: var(--font-manrope);
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  color: #111111;
+}
+
+.benefits-title-ruled {
+  display: inline-block;
+  position: relative;
+  font-weight: 800;
+  color: #111111;
+  text-decoration: underline;
+  text-decoration-color: #1677f8;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
 .benefits-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -2670,6 +2798,65 @@ input, textarea {
 /* =========================================================================
    FAQ ACCORDION SECTION
    ========================================================================= */
+
+.faq-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 44px auto;
+}
+
+.faq-signature-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 9999px;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111111;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.faq-q-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #111111;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.faq-signature-title {
+  font-family: var(--font-manrope);
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  color: #111111;
+}
+
+.faq-title-highlight {
+  display: inline-block;
+  background: #f0f0ef;
+  border-radius: 6px;
+  padding: 0 8px;
+  color: #111111;
+  font-weight: 800;
+}
 
 .faq-accordion-container {
   max-width: 780px;
@@ -2764,30 +2951,21 @@ input, textarea {
   overflow: hidden;
 }
 
-.landing-banner-stripes {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: repeating-linear-gradient(
-    -45deg,
-    #111111,
-    #111111 2px,
-    transparent 2px,
-    transparent 8px
-  );
-  opacity: 0.25;
-}
-
-.landing-banner-tag {
+.banner-signature-badge,
+.feedback-signature-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  background: #f8f8f7;
+  border: 1px solid #e5e5e5;
+  border-radius: 9999px;
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #888888;
-  margin-bottom: 12px;
+  color: #111111;
+  margin-bottom: 14px;
 }
 
 .landing-banner-title {
@@ -2818,6 +2996,16 @@ input, textarea {
 
 /* Responsive Overrides */
 @media (max-width: 768px) {
+  .proof-signature-title,
+  .how-signature-title,
+  .benefits-signature-title,
+  .faq-signature-title {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+  .how-signature-stepper {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
   .proof-comparison-container {
     grid-template-columns: 1fr;
   }

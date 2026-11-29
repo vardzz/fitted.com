@@ -27,14 +27,21 @@ export default function BenefitsSection() {
 
   return (
     <section id="benefits" className="landing-section">
-      <div className="landing-section-header">
-        <span className="landing-section-tag">04 — Benefits</span>
-        <h2 className="landing-section-title">
-          Engineered for relevance. Grounded in truth.
+      <div className="landing-section-header benefits-section-header">
+        <div className="benefits-signature-badge">
+          <span className="spec-bracket">[</span>
+          <span className="spec-dot" aria-hidden="true" />
+          <span className="spec-text">ENGINEERING RULES</span>
+          <span className="spec-bracket">]</span>
+        </div>
+
+        <h2 className="benefits-signature-title">
+          Built on strict rules,{" "}
+          <span className="benefits-title-ruled">never hallucinations.</span>
         </h2>
         <p className="landing-section-subtitle">
           Fitted bridges the gap between what you have done and what hiring
-          managers need to see.
+          managers need to see — with zero fabricated claims.
         </p>
       </div>
 
@@ -47,7 +54,7 @@ export default function BenefitsSection() {
                 <div className="benefit-icon-box">
                   <Icon size={20} strokeWidth={2} />
                 </div>
-                <span className="benefit-pill">Pillar 0{idx + 1}</span>
+                <span className="benefit-pill">0{idx + 1}</span>
               </div>
               <h3 className="benefit-card-title">{b.title}</h3>
               <p className="benefit-card-desc">{b.desc}</p>
