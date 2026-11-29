@@ -8,21 +8,18 @@ export default function HowItWorksSection() {
       icon: UploadCloud,
       title: "Upload your CV",
       desc: "Start with the experience and history you already have. Upload your CV as a PDF or paste text directly.",
-      badge: "PDF or Text",
     },
     {
       num: "02",
       icon: Target,
       title: "Choose your target role",
       desc: "Tell Fitted which job you are targeting. Choose from pre-calibrated engineering and data roles or enter a custom position.",
-      badge: "Targeted Priority",
     },
     {
       num: "03",
       icon: FileCheck,
       title: "Get your one-page resume",
       desc: "Download a mathematically budgeted, academic Harvard-style one-page PDF ready for any applicant tracking system.",
-      badge: "Strict 1-Page PDF",
     },
   ];
 
