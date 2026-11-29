@@ -44,17 +44,22 @@ export default function HowItWorksSection() {
           const Icon = step.icon;
           return (
             <div key={step.num} className="how-step-card">
-              <div className="how-step-card-top">
-                <span className="how-step-number">{step.num}</span>
-                <span className="how-step-badge">{step.badge}</span>
+              {/* Background Watermark Number */}
+              <div className="how-step-bg-number" aria-hidden="true">
+                {step.num}
               </div>
 
-              <div className="how-step-icon-wrapper">
-                <Icon size={22} className="how-step-icon" />
-              </div>
+              <div className="how-step-card-content">
+                <div className="how-step-card-top">
+                  <div className="how-step-icon-wrapper">
+                    <Icon size={20} className="how-step-icon" />
+                  </div>
+                  <span className="how-step-badge">{step.badge}</span>
+                </div>
 
-              <h3 className="how-step-title">{step.title}</h3>
-              <p className="how-step-desc">{step.desc}</p>
+                <h3 className="how-step-title">{step.title}</h3>
+                <p className="how-step-desc">{step.desc}</p>
+              </div>
             </div>
           );
         })}
