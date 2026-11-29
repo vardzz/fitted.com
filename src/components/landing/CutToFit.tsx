@@ -29,22 +29,22 @@ export default function CutToFit() {
           >
             <defs>
               <filter id="cut-blade-shadow" x="-30%" y="-40%" width="160%" height="220%">
-                <feDropShadow dx="0" dy="2.8" stdDeviation="1.6" floodColor="#000000" floodOpacity="0.32" />
+                <feDropShadow dx="0" dy="3.2" stdDeviation="2.2" floodColor="#000000" floodOpacity="0.32" />
               </filter>
             </defs>
             {/* Soft downward drop shadow from upper paper edge */}
             <path
               d="M 10 52 Q 120 30 232 8"
               stroke="#000000"
-              strokeOpacity="0.22"
-              strokeWidth="1.8"
+              strokeOpacity="0.25"
+              strokeWidth="2.2"
               filter="url(#cut-blade-shadow)"
             />
             {/* Clean razor incision slit matching the canvas */}
             <path
               d="M 12 51 Q 120 30 232 8"
               stroke="#f6f6f6"
-              strokeWidth="2.6"
+              strokeWidth="3.2"
               strokeLinecap="round"
             />
           </svg>
