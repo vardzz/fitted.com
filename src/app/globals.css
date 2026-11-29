@@ -2981,19 +2981,19 @@ input, textarea {
    ========================================================================= */
 
 .landing-banner {
-  max-width: 880px;
+  max-width: 960px;
   width: 100%;
   margin: 104px auto 0 auto;
-  padding: 60px 40px;
+  padding: 64px 48px;
   background-color: #ffffff;
   color: #111111;
   border: 1px solid #e5e5e5;
-  border-radius: 20px;
+  border-radius: 26px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 8px 30px -6px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 12px 36px -6px rgba(0, 0, 0, 0.05);
   transition: border-color 220ms ease, box-shadow 260ms ease;
   position: relative;
   overflow: hidden;
@@ -3001,16 +3001,27 @@ input, textarea {
 
 .landing-banner:hover {
   border-color: #111111;
-  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 18px 44px -8px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.02);
 }
 
-/* Signature diagonal precision stripe accent for banner */
-.landing-banner-stripe-accent {
+/* Diagonal stripe motifs framing the banner (left & right) */
+.banner-stripes-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.banner-stripes-right {
   position: absolute;
   top: 0;
   right: 0;
+  bottom: 0;
   width: 280px;
-  height: 280px;
   pointer-events: none;
   overflow: hidden;
   z-index: 1;
@@ -3022,8 +3033,12 @@ input, textarea {
   transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.landing-banner:hover .banner-stripes-svg {
-  transform: scale(1.04) translate(-2px, 2px);
+.landing-banner:hover .banner-stripes-left .banner-stripes-svg {
+  transform: scale(1.03) translate(2px, -2px);
+}
+
+.landing-banner:hover .banner-stripes-right .banner-stripes-svg {
+  transform: scale(1.03) translate(-2px, 2px);
 }
 
 .landing-banner-content {
@@ -3033,42 +3048,67 @@ input, textarea {
   flex-direction: column;
   align-items: center;
   width: 100%;
-}
-
-.landing-banner-tag {
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #888888;
-  margin-bottom: 12px;
+  max-width: 580px;
 }
 
 .landing-banner-title {
   font-family: var(--font-manrope);
-  font-size: clamp(26px, 4vw, 36px);
+  font-size: clamp(26px, 3.8vw, 36px);
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #111111;
   margin-bottom: 12px;
-  max-width: 580px;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .landing-banner-desc {
   font-size: 15px;
   font-weight: 500;
   color: #66666b;
-  max-width: 500px;
-  line-height: 1.55;
-  margin-bottom: 28px;
+  max-width: 520px;
+  line-height: 1.5;
+  margin-bottom: 24px;
 }
 
 .landing-banner-actions {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Pill button matching user mockup */
+.landing-banner-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #111111;
+  color: #ffffff;
+  padding: 11px 24px;
+  border-radius: 9999px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background-color 180ms ease,
+              transform 180ms ease,
+              box-shadow 180ms ease;
+  cursor: pointer;
+}
+
+.landing-banner-pill-btn:hover {
+  background-color: #000000;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -2px rgba(0, 0, 0, 0.16);
+}
+
+.landing-banner-pill-btn .landing-btn-chevron {
+  transition: transform 180ms ease;
+}
+
+.landing-banner-pill-btn:hover .landing-btn-chevron {
+  transform: translateX(2px);
 }
 
 /* Responsive Overrides */
@@ -3108,9 +3148,12 @@ input, textarea {
     min-width: 100%;
     max-width: 100%;
   }
-  .landing-banner-stripe-accent {
-    width: 180px;
-    height: 180px;
+  .landing-banner {
+    padding: 48px 24px;
+  }
+  .banner-stripes-left,
+  .banner-stripes-right {
+    width: 140px;
     opacity: 0.12;
   }
 }
