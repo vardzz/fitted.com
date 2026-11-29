@@ -27,7 +27,7 @@ export default function PrivacyPage() {
         <section className="legal-section">
           <h2 className="legal-section-title">1. Introduction & Core Privacy Guarantee</h2>
           <p className="legal-section-text">
-            At Fitted (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;), we believe that your career history is personal, sensitive, and strictly your own. Fitted is built on a client-first, deterministic processing philosophy. We do not operate ad networks, sell user profiles, or commoditize candidate data.
+            At Fitted, we believe that your career history is personal, sensitive, and strictly your own. Fitted is built on a client-first, deterministic processing philosophy. We do not operate ad networks, sell user profiles, or commoditize candidate data.
           </p>
         </section>
 
