@@ -29,7 +29,6 @@ export default function HowItWorksSection() {
   return (
     <section id="how-it-works" className="landing-section">
       <div className="landing-section-header">
-        <span className="landing-section-tag">03 — How It Works</span>
         <h2 className="landing-section-title">
           Three steps to a tailored resume.
         </h2>
