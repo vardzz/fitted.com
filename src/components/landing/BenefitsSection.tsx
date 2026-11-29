@@ -3,6 +3,95 @@
 import React, { useState } from "react";
 import { SlidersHorizontal, Layers, ShieldCheck, RefreshCw, ArrowUpRight } from "lucide-react";
 
+// Diagonal precision stripes matching the user reference design
+function PillarStripes({ index }: { index: number }) {
+  switch (index) {
+    case 0:
+      return (
+        <svg
+          className="pillar-stripes-svg"
+          viewBox="0 0 200 320"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <g transform="translate(100, 155) rotate(-34)">
+            {/* Top thin line */}
+            <line x1="-300" y1="-28" x2="300" y2="-28" stroke="#111111" strokeWidth="2.5" />
+            {/* Center thick band */}
+            <line x1="-300" y1="0" x2="300" y2="0" stroke="#111111" strokeWidth="26" />
+            {/* Bottom thin line */}
+            <line x1="-300" y1="28" x2="300" y2="28" stroke="#111111" strokeWidth="2.5" />
+          </g>
+        </svg>
+      );
+    case 1:
+      return (
+        <svg
+          className="pillar-stripes-svg"
+          viewBox="0 0 200 320"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <g transform="translate(100, 148) rotate(-34)">
+            {/* Top thin line 1 */}
+            <line x1="-300" y1="-42" x2="300" y2="-42" stroke="#111111" strokeWidth="2" />
+            {/* Top thin line 2 */}
+            <line x1="-300" y1="-30" x2="300" y2="-30" stroke="#111111" strokeWidth="2" />
+            {/* Center very thick band */}
+            <line x1="-300" y1="0" x2="300" y2="0" stroke="#111111" strokeWidth="38" />
+            {/* Bottom line 1 */}
+            <line x1="-300" y1="32" x2="300" y2="32" stroke="#111111" strokeWidth="3.5" />
+            {/* Bottom thin line 2 */}
+            <line x1="-300" y1="44" x2="300" y2="44" stroke="#111111" strokeWidth="2" />
+          </g>
+        </svg>
+      );
+    case 2:
+      return (
+        <svg
+          className="pillar-stripes-svg"
+          viewBox="0 0 200 320"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <g transform="translate(100, 142) rotate(-34)">
+            {/* Top thin line 1 */}
+            <line x1="-300" y1="-38" x2="300" y2="-38" stroke="#111111" strokeWidth="2" />
+            {/* Top thin line 2 */}
+            <line x1="-300" y1="-26" x2="300" y2="-26" stroke="#111111" strokeWidth="2" />
+            {/* Center thick band */}
+            <line x1="-300" y1="0" x2="300" y2="0" stroke="#111111" strokeWidth="34" />
+            {/* Bottom line */}
+            <line x1="-300" y1="30" x2="300" y2="30" stroke="#111111" strokeWidth="3.5" />
+          </g>
+        </svg>
+      );
+    case 3:
+    default:
+      return (
+        <svg
+          className="pillar-stripes-svg"
+          viewBox="0 0 200 320"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <g transform="translate(100, 155) rotate(-34)">
+            {/* Top thin line 1 */}
+            <line x1="-300" y1="-34" x2="300" y2="-34" stroke="#111111" strokeWidth="2" />
+            {/* Top thin line 2 */}
+            <line x1="-300" y1="-23" x2="300" y2="-23" stroke="#111111" strokeWidth="2" />
+            {/* Center thick band */}
+            <line x1="-300" y1="0" x2="300" y2="0" stroke="#111111" strokeWidth="28" />
+            {/* Bottom line 1 */}
+            <line x1="-300" y1="27" x2="300" y2="27" stroke="#111111" strokeWidth="2.5" />
+            {/* Bottom line 2 */}
+            <line x1="-300" y1="38" x2="300" y2="38" stroke="#111111" strokeWidth="2" />
+          </g>
+        </svg>
+      );
+  }
+}
+
 export default function BenefitsSection() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
@@ -70,12 +159,12 @@ export default function BenefitsSection() {
               role="region"
               aria-expanded={isHovered}
             >
-              {/* Unhovered State: Title with subtle number shadow */}
+              {/* Unhovered State: Signature diagonal stripes + bottom watermark number */}
               <div className="pillar-collapsed-view" aria-hidden={isHovered}>
-                <span className="pillar-solo-watermark" aria-hidden="true">
+                <PillarStripes index={idx} />
+                <span className="pillar-bottom-number" aria-hidden="true">
                   {pillar.num}
                 </span>
-                <h3 className="pillar-solo-title">{pillar.title}</h3>
               </div>
 
               {/* Hovered State: Full Details */}
