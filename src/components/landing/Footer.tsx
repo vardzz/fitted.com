@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="landing-footer">
-      <div>© {new Date().getFullYear()} Fitted. Deterministic, ATS-compliant resume tailoring.</div>
+      <div>© {new Date().getFullYear()} Fitted by Jericho Varde</div>
       <div className="landing-footer-links">
         <Link href="/privacy" className="landing-footer-link">
           Privacy
