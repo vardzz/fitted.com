@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 export default function ProofSection() {
   return (
     <section id="proof" className="landing-section">
+      <div id="problem" style={{ position: "relative", top: "-86px" }} aria-hidden="true" />
       <div className="landing-section-header">
         <h2 className="landing-section-title">
           See the transformation in action.

@@ -128,6 +128,7 @@ export default function BenefitsSection() {
 
   return (
     <section id="benefits" className="landing-section">
+      <div id="features" style={{ position: "relative", top: "-86px" }} aria-hidden="true" />
       <div className="landing-section-header">
         <h2 className="landing-section-title">
           Engineered for relevance. Grounded in truth.

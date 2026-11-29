@@ -37,11 +37,16 @@ export default function HeroSection() {
 
         {/* Action Buttons */}
         <div className="landing-hero-actions">
-          <Link href="/app" className="landing-btn-primary">
+          <a
+            href="https://fitted-v1.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="landing-btn-primary"
+          >
             <span>Try Fitted for Free</span>
             <ArrowRight size={15} strokeWidth={2} className="landing-btn-arrow" aria-hidden="true" />
-          </Link>
-          <a href="#problem" className="landing-btn-secondary">
+          </a>
+          <a href="#how-it-works" className="landing-btn-secondary">
             Learn More
           </a>
         </div>

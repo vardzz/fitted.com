@@ -25,9 +25,14 @@ export default function Footer() {
         <Link href="/docs" className="landing-footer-link">
           Docs
         </Link>
-        <Link href="/app" className="landing-footer-link">
+        <a
+          href="https://fitted-v1.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="landing-footer-link"
+        >
           App
-        </Link>
+        </a>
         <a href="mailto:vardz.dev@gmail.com" className="landing-footer-link">
           Contact
         </a>

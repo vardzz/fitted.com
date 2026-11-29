@@ -13,24 +13,30 @@ export default function Navbar() {
             width={70}
             height={21}
             priority
+            sizes="70px"
           />
         </Link>
 
         <div className="landing-nav-links">
-          <Link href="/#problem" className="landing-nav-link">
-            Problem
+          <Link href="/#how-it-works" className="landing-nav-link">
+            How it Works
           </Link>
-          <Link href="/#features" className="landing-nav-link">
-            Features
+          <Link href="/#benefits" className="landing-nav-link">
+            Benefits
           </Link>
-          <Link href="/#feedback" className="landing-nav-link">
-            Feedback
+          <Link href="/#faq" className="landing-nav-link">
+            FAQ
           </Link>
         </div>
 
-        <Link href="/app" className="landing-btn-launch">
+        <a
+          href="https://fitted-v1.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="landing-btn-launch"
+        >
           Launch App
-        </Link>
+        </a>
       </nav>
     </header>
   );

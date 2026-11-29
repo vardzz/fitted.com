@@ -50,10 +50,15 @@ export default function BannerSection() {
           Build, launch, and grow with a clean and focused experience.
         </p>
         <div className="landing-banner-actions">
-          <Link href="/app" className="landing-banner-pill-btn">
+          <a
+            href="https://fitted-v1.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="landing-banner-pill-btn"
+          >
             <span>Try Fitted for free</span>
             <ChevronRight size={14} strokeWidth={2.5} className="landing-btn-chevron" aria-hidden="true" />
-          </Link>
+          </a>
         </div>
       </div>
     </section>
