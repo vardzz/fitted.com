@@ -2984,19 +2984,55 @@ input, textarea {
   max-width: 880px;
   width: 100%;
   margin: 104px auto 0 auto;
-  padding: 56px 36px;
+  padding: 60px 40px;
   background-color: #ffffff;
   color: #111111;
   border: 1px solid #e5e5e5;
-  border-radius: 18px;
+  border-radius: 20px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 6px 24px -4px rgba(0, 0, 0, 0.05);
-  transition: all 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 8px 30px -6px rgba(0, 0, 0, 0.05);
+  transition: border-color 220ms ease, box-shadow 260ms ease;
   position: relative;
   overflow: hidden;
+}
+
+.landing-banner:hover {
+  border-color: #111111;
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+/* Signature diagonal precision stripe accent for banner */
+.landing-banner-stripe-accent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 280px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.banner-stripes-svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.landing-banner:hover .banner-stripes-svg {
+  transform: scale(1.04) translate(-2px, 2px);
+}
+
+.landing-banner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .landing-banner-tag {
@@ -3071,6 +3107,11 @@ input, textarea {
   .pillar-body {
     min-width: 100%;
     max-width: 100%;
+  }
+  .landing-banner-stripe-accent {
+    width: 180px;
+    height: 180px;
+    opacity: 0.12;
   }
 }
 
