@@ -41,7 +41,6 @@ export default function FaqSection() {
   return (
     <section id="faq" className="landing-section">
       <div className="landing-section-header">
-        <span className="landing-section-tag">05 — FAQ</span>
         <h2 className="landing-section-title">
           Frequently asked questions.
         </h2>
