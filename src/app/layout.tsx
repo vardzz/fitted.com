@@ -10,7 +10,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Fitted — Your CV, cut to fit the role.",
+  title: "Fitted",
   description: "One-page Harvard-style tailored resume generated from your CV. No fluff, no fiction.",
   metadataBase: new URL("https://fitted-v1.vercel.app"),
   icons: {
