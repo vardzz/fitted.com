@@ -17,15 +17,15 @@ export default function Navbar() {
         </Link>
 
         <div className="landing-nav-links">
-          <a href="#problem" className="landing-nav-link">
+          <Link href="/#problem" className="landing-nav-link">
             Problem
-          </a>
-          <a href="#features" className="landing-nav-link">
+          </Link>
+          <Link href="/#features" className="landing-nav-link">
             Features
-          </a>
-          <a href="#feedback" className="landing-nav-link">
+          </Link>
+          <Link href="/#feedback" className="landing-nav-link">
             Feedback
-          </a>
+          </Link>
         </div>
 
         <Link href="/app" className="landing-btn-launch">
