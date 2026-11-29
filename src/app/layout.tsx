@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Fitted — Your CV, cut to fit the role",
+  title: "Fitted",
   description: "One-page Harvard-style tailored resume generated from your CV.",
   icons: {
     icon: [
