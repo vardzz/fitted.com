@@ -70,9 +70,9 @@ export default function BenefitsSection() {
               role="region"
               aria-expanded={isHovered}
             >
-              {/* Unhovered State: Only the Number */}
+              {/* Unhovered State: Only the Title */}
               <div className="pillar-collapsed-view" aria-hidden={isHovered}>
-                <span className="pillar-solo-number">{pillar.num}</span>
+                <h3 className="pillar-solo-title">{pillar.title}</h3>
               </div>
 
               {/* Hovered State: Full Details */}
