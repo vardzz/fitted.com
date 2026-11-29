@@ -2349,7 +2349,7 @@ input, textarea {
 }
 
 .proof-col-badge.active {
-  color: #1677f8;
+  color: #111111;
 }
 
 .proof-col-meta {
@@ -2362,7 +2362,7 @@ input, textarea {
 }
 
 .proof-col-meta.accent {
-  color: #1677f8;
+  color: #111111;
   font-weight: 600;
 }
 
@@ -2474,8 +2474,8 @@ input, textarea {
 
 .proof-doc-bullet.highlight {
   color: #111111;
-  background: rgba(22, 119, 248, 0.06);
-  border-left: 2px solid #1677f8;
+  background: #f4f4f5;
+  border-left: 2px solid #111111;
   padding: 2px 6px;
   border-radius: 2px;
 }
@@ -2498,15 +2498,15 @@ input, textarea {
 }
 
 .proof-doc-tagline.warning {
-  background: #fff8eb;
-  color: #b45309;
-  border: 1px solid #fde68a;
+  background: #f4f4f5;
+  color: #444444;
+  border: 1px solid #e4e4e7;
 }
 
 .proof-doc-tagline.success {
-  background: #f0fdf4;
-  color: #15803d;
-  border: 1px solid #bbf7d0;
+  background: #f4f4f5;
+  color: #111111;
+  border: 1px solid #e4e4e7;
 }
 
 .proof-footnote {
@@ -2542,9 +2542,9 @@ input, textarea {
 
 .how-step-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(22, 119, 248, 0.4);
-  box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.06),
-              0 0 28px 2px rgba(22, 119, 248, 0.12);
+  border-color: #111111;
+  box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.08),
+              0 0 24px 2px rgba(0, 0, 0, 0.03);
 }
 
 .how-step-card::after {
@@ -2552,7 +2552,7 @@ input, textarea {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(380px circle at 50% 0%, rgba(22, 119, 248, 0.06), transparent 70%);
+  background: radial-gradient(380px circle at 50% 0%, rgba(0, 0, 0, 0.03), transparent 70%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 240ms ease;
@@ -2572,17 +2572,17 @@ input, textarea {
   font-weight: 800;
   line-height: 0.82;
   letter-spacing: -0.06em;
-  color: rgba(17, 17, 17, 0.038);
+  color: rgba(17, 17, 17, 0.04);
   pointer-events: none;
   user-select: none;
   z-index: 1;
-  transition: color 240ms ease, transform 240ms ease, text-shadow 240ms ease;
+  transition: color 240ms ease, transform 240ms ease;
 }
 
 .how-step-card:hover .how-step-bg-number {
-  color: rgba(22, 119, 248, 0.07);
+  color: rgba(17, 17, 17, 0.08);
   transform: scale(1.05) translateY(-2px);
-  text-shadow: 0 0 28px rgba(22, 119, 248, 0.22);
+}
 }
 
 .how-step-card-content {

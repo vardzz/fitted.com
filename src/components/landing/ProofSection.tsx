@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 
 export default function ProofSection() {
   return (
@@ -66,7 +66,8 @@ export default function ProofSection() {
             </div>
 
             <div className="proof-doc-tagline warning">
-              <span>⚠️ Critical achievements buried under low-signal bullet points</span>
+              <AlertCircle size={13} />
+              <span>Critical achievements buried under low-signal bullet points</span>
             </div>
           </div>
         </div>
