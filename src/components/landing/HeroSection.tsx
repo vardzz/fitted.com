@@ -4,6 +4,7 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import FloatingVisuals from "./FloatingVisuals";
+import CutToFit from "./CutToFit";
 
 export default function HeroSection() {
   useEffect(() => {
@@ -23,9 +24,9 @@ export default function HeroSection() {
       <FloatingVisuals />
 
       <div className="landing-hero-inner">
-        {/* Clean Manrope Headline (No italics) */}
+        {/* Stylish Sliced "Cut to Fit." Headline */}
         <h1 className="landing-hero-title">
-          Cut to fit.
+          <CutToFit />
         </h1>
 
         {/* Clean Subtitle without emdash */}
