@@ -156,12 +156,9 @@ export default function BenefitsSection() {
               role="region"
               aria-expanded={isHovered}
             >
-              {/* Unhovered State: Signature diagonal stripes + bottom watermark number */}
+              {/* Unhovered State: Signature diagonal stripes */}
               <div className="pillar-collapsed-view" aria-hidden={isHovered}>
                 <PillarStripes index={idx} />
-                <span className="pillar-bottom-number" aria-hidden="true">
-                  {pillar.num}
-                </span>
               </div>
 
               {/* Hovered State: Full Details (Pre-sized to eliminate line wrapping reflow) */}
@@ -178,10 +175,6 @@ export default function BenefitsSection() {
                   <div className="pillar-highlight-tag">
                     <span>{pillar.highlight}</span>
                   </div>
-                </div>
-
-                <div className="pillar-footer">
-                  <span className="pillar-number-watermark">{pillar.num}</span>
                 </div>
               </div>
             </div>
