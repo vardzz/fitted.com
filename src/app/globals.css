@@ -2205,9 +2205,7 @@ input, textarea {
   scroll-margin-top: 86px;
   max-width: 820px;
   width: 100%;
-  margin: 80px auto 0 auto;
-  padding-top: 48px;
-  border-top: 1px solid #e5e5e5;
+  margin: 96px auto 0 auto;
 }
 
 .landing-section-header {
