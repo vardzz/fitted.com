@@ -5,9 +5,8 @@ import { ArrowRight } from "lucide-react";
 export default function BannerSection() {
   return (
     <section className="landing-banner">
-      <div className="banner-signature-badge">
-        <span>Ready to Tailor</span>
-      </div>
+      <div className="landing-banner-stripes" />
+      <span className="landing-banner-tag">06 — Get Fitted</span>
       <h2 className="landing-banner-title">
         Make your next application count.
       </h2>

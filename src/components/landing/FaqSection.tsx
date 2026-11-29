@@ -40,41 +40,40 @@ export default function FaqSection() {
 
   return (
     <section id="faq" className="landing-section">
-      <div className="landing-section-header faq-section-header">
-        <div className="faq-signature-badge">
-          <span className="faq-q-indicator" aria-hidden="true">?</span>
-          <span>Clear Answers</span>
-        </div>
-
-        <h2 className="faq-signature-title">
-          Everything you need{" "}
-          <span className="faq-title-highlight">to know upfront.</span>
+      <div className="landing-section-header">
+        <span className="landing-section-tag">05 — FAQ</span>
+        <h2 className="landing-section-title">
+          Frequently asked questions.
         </h2>
         <p className="landing-section-subtitle">
-          Direct, transparent answers about your data, ATS compatibility, and
-          how Fitted shapes your resume.
+          Everything you need to know about how Fitted shapes, budgets, and
+          protects your professional experience.
         </p>
       </div>
 
       <div className="faq-accordion-container">
-        {faqs.map((item, idx) => {
+        {faqs.map((faq, idx) => {
           const isOpen = openIdx === idx;
           return (
-            <div key={idx} className={`faq-item ${isOpen ? "open" : ""}`}>
+            <div
+              key={idx}
+              className={`faq-item ${isOpen ? "open" : ""}`}
+            >
               <button
                 type="button"
                 className="faq-question-btn"
                 onClick={() => toggle(idx)}
                 aria-expanded={isOpen}
               >
-                <span className="faq-question-text">{item.q}</span>
+                <span className="faq-question-text">{faq.q}</span>
                 <span className={`faq-chevron ${isOpen ? "rotated" : ""}`}>
                   <ChevronDown size={18} />
                 </span>
               </button>
+
               {isOpen && (
                 <div className="faq-answer-pane">
-                  <p className="faq-answer-text">{item.a}</p>
+                  <p className="faq-answer-text">{faq.a}</p>
                 </div>
               )}
             </div>
