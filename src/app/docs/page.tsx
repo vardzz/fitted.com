@@ -35,7 +35,7 @@ export default function DocsPage() {
       </header>
 
       {/* Main Content */}
-      <main className="legal-page-container" style={{ maxWidth: "780px" }}>
+      <main className="legal-page-container">
         <Link href="/" className="legal-back-link">
           <svg
             width={14}
