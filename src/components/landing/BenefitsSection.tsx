@@ -150,7 +150,7 @@ export default function BenefitsSection() {
           return (
             <div
               key={pillar.num}
-              className={`benefit-pillar ${isHovered ? "is-expanded" : "is-collapsed"} ${isOtherCollapsed ? "is-other-blue" : ""}`}
+              className={`benefit-pillar ${isHovered ? "is-expanded" : "is-collapsed"} ${isOtherCollapsed ? "is-other-collapsed" : ""}`}
               onMouseEnter={() => setHoveredIdx(idx)}
               onClick={() => setHoveredIdx(isHovered ? null : idx)}
               role="region"

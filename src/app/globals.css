@@ -2666,7 +2666,8 @@ input, textarea {
   cursor: pointer;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 4px 16px -4px rgba(0, 0, 0, 0.04);
   transition: flex 420ms cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 340ms cubic-bezier(0.16, 1, 0.3, 1),
+              filter 320ms ease,
+              opacity 320ms ease,
               border-color 280ms ease,
               box-shadow 320ms ease,
               transform 240ms ease;
@@ -2680,34 +2681,29 @@ input, textarea {
   border-color: #111111;
   box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.02);
   transform: translateY(-2px);
+  filter: blur(0px);
+  opacity: 1;
 }
 
 .benefit-pillar:hover {
   border-color: #111111;
 }
 
-/* When any pillar in the deck is hovered/expanded, the other pillars turn electric blue */
+/* When any pillar in the deck is hovered/expanded, the other collapsed pillars get a depth blur */
 .benefits-pillars-deck:has(.is-expanded) .benefit-pillar.is-collapsed,
-.benefit-pillar.is-other-blue {
+.benefit-pillar.is-other-collapsed {
   flex: 0.65;
-  background-color: #1677f8;
-  border-color: #1677f8;
-  box-shadow: 0 8px 24px -4px rgba(22, 119, 248, 0.3), 0 2px 6px rgba(22, 119, 248, 0.12);
+  background-color: #ffffff;
+  border-color: #e5e5e5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  filter: blur(2.5px);
+  opacity: 0.5;
 }
 
-.benefit-pillar.is-other-blue .pillar-stripe-line,
-.benefits-pillars-deck:has(.is-expanded) .benefit-pillar.is-collapsed .pillar-stripe-line {
-  stroke: #ffffff;
-}
-
-.benefit-pillar.is-other-blue .pillar-bottom-number,
-.benefits-pillars-deck:has(.is-expanded) .benefit-pillar.is-collapsed .pillar-bottom-number {
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.benefit-pillar.is-other-blue:hover .pillar-bottom-number,
-.benefits-pillars-deck:has(.is-expanded) .benefit-pillar.is-collapsed:hover .pillar-bottom-number {
-  color: #ffffff;
+.benefit-pillar.is-other-collapsed:hover,
+.benefits-pillars-deck:has(.is-expanded) .benefit-pillar.is-collapsed:hover {
+  filter: blur(0px);
+  opacity: 0.85;
 }
 
 /* Unhovered State: Diagonal stripes with large bottom number watermark */
