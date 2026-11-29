@@ -2999,22 +2999,6 @@ input, textarea {
   overflow: hidden;
 }
 
-.landing-banner-stripes {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: repeating-linear-gradient(
-    -45deg,
-    #111111,
-    #111111 2px,
-    transparent 2px,
-    transparent 8px
-  );
-  opacity: 0.25;
-}
-
 .landing-banner-tag {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 11px;
