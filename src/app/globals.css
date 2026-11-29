@@ -2688,7 +2688,7 @@ input, textarea {
   border-color: #111111;
 }
 
-/* Unhovered State: Only the Title */
+/* Unhovered State: Only the Title with Number Shadow */
 .pillar-collapsed-view {
   position: absolute;
   inset: 0;
@@ -2697,10 +2697,29 @@ input, textarea {
   flex-direction: column;
   justify-content: center;
   z-index: 2;
+  overflow: hidden;
   transition: opacity 220ms ease, transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.pillar-solo-watermark {
+  position: absolute;
+  right: 14px;
+  bottom: -4px;
+  font-family: var(--font-manrope);
+  font-size: 114px;
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  color: rgba(17, 17, 17, 0.04);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  transition: color 240ms ease, transform 240ms ease;
+}
+
 .pillar-solo-title {
+  position: relative;
+  z-index: 2;
   font-family: var(--font-manrope);
   font-size: 18px;
   font-weight: 700;
