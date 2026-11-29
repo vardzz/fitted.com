@@ -60,40 +60,42 @@ export default function BenefitsSection() {
         {pillars.map((pillar, idx) => {
           const Icon = pillar.icon;
           const isHovered = hoveredIdx === idx;
-          const isAnyHovered = hoveredIdx !== null;
 
           return (
             <div
               key={pillar.num}
-              className={`benefit-pillar ${isHovered ? "is-expanded" : ""} ${
-                isAnyHovered && !isHovered ? "is-compressed" : ""
-              }`}
+              className={`benefit-pillar ${isHovered ? "is-expanded" : "is-collapsed"}`}
               onMouseEnter={() => setHoveredIdx(idx)}
               onClick={() => setHoveredIdx(isHovered ? null : idx)}
               role="region"
               aria-expanded={isHovered}
             >
-              <div className="pillar-top">
-                <div className="pillar-icon-box">
-                  <Icon size={19} strokeWidth={2} />
-                </div>
-                <span className="pillar-pill">{pillar.tag}</span>
+              {/* Unhovered State: Only the Number */}
+              <div className="pillar-collapsed-view" aria-hidden={isHovered}>
+                <span className="pillar-solo-number">{pillar.num}</span>
               </div>
 
-              <div className="pillar-body">
-                <h3 className="pillar-title">{pillar.title}</h3>
+              {/* Hovered State: Full Details */}
+              <div className="pillar-expanded-view" aria-hidden={!isHovered}>
+                <div className="pillar-top">
+                  <div className="pillar-icon-box">
+                    <Icon size={19} strokeWidth={2} />
+                  </div>
+                  <span className="pillar-pill">{pillar.tag}</span>
+                </div>
 
-                <div className="pillar-desc-wrap">
+                <div className="pillar-body">
+                  <h3 className="pillar-title">{pillar.title}</h3>
                   <p className="pillar-desc">{pillar.desc}</p>
                   <div className="pillar-highlight-tag">
                     <ArrowUpRight size={13} strokeWidth={2} />
                     <span>{pillar.highlight}</span>
                   </div>
                 </div>
-              </div>
 
-              <div className="pillar-footer">
-                <span className="pillar-number-watermark">{pillar.num}</span>
+                <div className="pillar-footer">
+                  <span className="pillar-number-watermark">{pillar.num}</span>
+                </div>
               </div>
             </div>
           );
