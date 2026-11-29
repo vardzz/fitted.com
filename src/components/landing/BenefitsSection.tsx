@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { SlidersHorizontal, Layers, ShieldCheck, RefreshCw, ArrowUpRight } from "lucide-react";
+import { SlidersHorizontal, Layers, ShieldCheck, RefreshCw } from "lucide-react";
 
 // Diagonal precision stripes matching the user reference design
 function PillarStripes({ index }: { index: number }) {
@@ -176,7 +176,6 @@ export default function BenefitsSection() {
                   <h3 className="pillar-title">{pillar.title}</h3>
                   <p className="pillar-desc">{pillar.desc}</p>
                   <div className="pillar-highlight-tag">
-                    <ArrowUpRight size={13} strokeWidth={2} />
                     <span>{pillar.highlight}</span>
                   </div>
                 </div>
