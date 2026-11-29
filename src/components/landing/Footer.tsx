@@ -26,7 +26,7 @@ export default function Footer() {
           Docs
         </Link>
         <a
-          href="https://fitted-v1.vercel.app/"
+          href="https://fitted-v1.vercel.app/app"
           target="_blank"
           rel="noopener noreferrer"
           className="landing-footer-link"

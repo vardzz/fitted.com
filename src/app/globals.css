@@ -3087,12 +3087,14 @@ input, textarea {
   box-shadow: 0 6px 18px -2px rgba(0, 0, 0, 0.16);
 }
 
+.landing-banner-pill-btn .landing-btn-arrow,
 .landing-banner-pill-btn .landing-btn-chevron {
   transition: transform 180ms ease;
 }
 
+.landing-banner-pill-btn:hover .landing-btn-arrow,
 .landing-banner-pill-btn:hover .landing-btn-chevron {
-  transform: translateX(2px);
+  transform: translateX(3px);
 }
 
 /* Responsive Overrides */

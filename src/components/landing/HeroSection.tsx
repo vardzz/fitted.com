@@ -38,7 +38,7 @@ export default function HeroSection() {
         {/* Action Buttons */}
         <div className="landing-hero-actions">
           <a
-            href="https://fitted-v1.vercel.app/"
+            href="https://fitted-v1.vercel.app/app"
             target="_blank"
             rel="noopener noreferrer"
             className="landing-btn-primary"

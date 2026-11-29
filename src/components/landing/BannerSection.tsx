@@ -1,6 +1,5 @@
 import React from "react";
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function BannerSection() {
   return (
@@ -51,13 +50,13 @@ export default function BannerSection() {
         </p>
         <div className="landing-banner-actions">
           <a
-            href="https://fitted-v1.vercel.app/"
+            href="https://fitted-v1.vercel.app/app"
             target="_blank"
             rel="noopener noreferrer"
             className="landing-banner-pill-btn"
           >
             <span>Try Fitted for free</span>
-            <ChevronRight size={14} strokeWidth={2.5} className="landing-btn-chevron" aria-hidden="true" />
+            <ArrowRight size={15} strokeWidth={2} className="landing-btn-arrow" aria-hidden="true" />
           </a>
         </div>
       </div>
