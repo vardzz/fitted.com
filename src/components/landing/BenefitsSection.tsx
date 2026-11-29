@@ -98,7 +98,6 @@ export default function BenefitsSection() {
   const pillars = [
     {
       num: "01",
-      tag: "Pillar 01",
       icon: RefreshCw,
       title: "Stop rewriting for every application",
       desc: "Maintain one comprehensive source CV. Whenever you apply for a new opportunity, tailor a dedicated version in under five seconds.",
@@ -106,7 +105,6 @@ export default function BenefitsSection() {
     },
     {
       num: "02",
-      tag: "Pillar 02",
       icon: SlidersHorizontal,
       title: "Put relevant experience first",
       desc: "Recruiters scan in six seconds. Fitted prioritizes the specific frameworks, metrics, and achievements that match your target role.",
@@ -114,7 +112,6 @@ export default function BenefitsSection() {
     },
     {
       num: "03",
-      tag: "Pillar 03",
       icon: Layers,
       title: "Strict 1-page Harvard layout",
       desc: "Mathematical 56-line budgeting guarantees your resume fits cleanly onto one page without font squishing or broken page margins.",
@@ -122,7 +119,6 @@ export default function BenefitsSection() {
     },
     {
       num: "04",
-      tag: "Pillar 04",
       icon: ShieldCheck,
       title: "Stay truthful — zero hallucinations",
       desc: "Unlike generic generative AI tools, Fitted uses deterministic ranking. Every single bullet and skill is verified verbatim from your input.",
@@ -174,7 +170,6 @@ export default function BenefitsSection() {
                   <div className="pillar-icon-box">
                     <Icon size={19} strokeWidth={2} />
                   </div>
-                  <span className="pillar-pill">{pillar.tag}</span>
                 </div>
 
                 <div className="pillar-body">
