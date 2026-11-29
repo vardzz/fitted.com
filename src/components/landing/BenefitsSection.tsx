@@ -28,7 +28,6 @@ export default function BenefitsSection() {
   return (
     <section id="benefits" className="landing-section">
       <div className="landing-section-header">
-        <span className="landing-section-tag">04 — Benefits</span>
         <h2 className="landing-section-title">
           Engineered for relevance. Grounded in truth.
         </h2>

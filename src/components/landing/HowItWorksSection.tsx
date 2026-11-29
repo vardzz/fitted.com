@@ -51,7 +51,6 @@ export default function HowItWorksSection() {
                   <div className="how-step-icon-wrapper">
                     <Icon size={20} className="how-step-icon" />
                   </div>
-                  <span className="how-step-badge">{step.badge}</span>
                 </div>
 
                 <h3 className="how-step-title">{step.title}</h3>
