@@ -1,0 +1,23 @@
+# Fitted
+
+> One-page Harvard-style tailored resume generated from your CV. No fluff, no fiction. 100% ATS-compliant.
+
+## Overview
+Fitted is an intelligent, deterministic resume tailoring application created by Jericho Varde (https://www.vardz.dev). It bridges the gap between what job applicants have accomplished and what hiring managers and Applicant Tracking Systems (ATS) need to see.
+
+Unlike generic generative AI tools that fabricate metrics, invent libraries, or hallucinate credentials, Fitted uses a deterministic 56-line budget engine. Every bullet point, degree, and role is sourced verbatim from the user's existing CV and ranked strictly by relevance to the target job position.
+
+## Key Capabilities
+- **Harvard Academic Layout**: Strict single-page Harvard-standard typography and formatting.
+- **Copy, Never Compose**: Token-level verbatim source verification ensures zero AI hallucinations.
+- **Mathematical 56-Line Budget**: Enforces exact page boundaries without font shrinking or margin compression.
+- **ATS Compliance**: Pure vector text streams, standard ATS heading hierarchy, and zero broken Unicode glyphs.
+- **Role Prioritization**: Real-time scoring calibrated for software engineering, data science, and modern technical roles.
+- **Privacy First**: In-memory real-time parsing with zero permanent document retention.
+
+## Documentation & Links
+- [Fitted Home](https://fitted-v1.vercel.app/)
+- [Web Application](https://fitted-v1.vercel.app/app)
+- [Technical Documentation](https://fitted-v1.vercel.app/docs)
+- [Privacy Policy](https://fitted-v1.vercel.app/privacy)
+- [Terms of Service](https://fitted-v1.vercel.app/terms)
