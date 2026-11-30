@@ -10,9 +10,39 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Fitted",
-  description: "One-page Harvard-style tailored resume generated from your CV. No fluff, no fiction.",
+  title: {
+    default: "Fitted — Your CV, cut to fit the role.",
+    template: "%s | Fitted",
+  },
+  description: "One-page Harvard-style tailored resume generated from your CV. No fluff, no fiction. 100% ATS-compliant.",
   metadataBase: new URL("https://fitted-v1.vercel.app"),
+  alternates: {
+    canonical: "/",
+  },
+  keywords: [
+    "resume builder",
+    "Harvard resume format",
+    "one-page resume",
+    "ATS resume checker",
+    "tailored CV",
+    "job application",
+    "deterministic resume",
+    "resume optimizer",
+  ],
+  authors: [{ name: "Jericho Varde", url: "https://www.vardz.dev" }],
+  creator: "Jericho Varde",
+  publisher: "Fitted",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/fitted-logo.png?v=2", type: "image/png" },

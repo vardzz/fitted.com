@@ -1,5 +1,19 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: "Terms and conditions governing the use of Fitted's deterministic resume engine and application services.",
+  alternates: {
+    canonical: "/terms",
+  },
+  openGraph: {
+    title: "Terms of Service | Fitted",
+    description: "Terms and conditions governing the use of Fitted's deterministic resume engine and application services.",
+    url: "https://fitted-v1.vercel.app/terms",
+  },
+};
 
 export default function TermsPage() {
   return (

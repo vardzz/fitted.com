@@ -1,5 +1,19 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Documentation & Technical Guide",
+  description: "Learn how Fitted's deterministic resume engine parses CVs, scores keyword relevance, budgets Harvard-standard layouts, and generates ATS-compliant PDFs.",
+  alternates: {
+    canonical: "/docs",
+  },
+  openGraph: {
+    title: "Documentation & Technical Guide | Fitted",
+    description: "Learn how Fitted's deterministic resume engine parses CVs, scores keyword relevance, budgets Harvard-standard layouts, and generates ATS-compliant PDFs.",
+    url: "https://fitted-v1.vercel.app/docs",
+  },
+};
 
 export default function DocsPage() {
   return (

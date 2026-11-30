@@ -1,5 +1,19 @@
 import React from "react";
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "Fitted's commitment to data privacy, zero-retention document processing, and confidential CV parsing.",
+  alternates: {
+    canonical: "/privacy",
+  },
+  openGraph: {
+    title: "Privacy Policy | Fitted",
+    description: "Fitted's commitment to data privacy, zero-retention document processing, and confidential CV parsing.",
+    url: "https://fitted-v1.vercel.app/privacy",
+  },
+};
 
 export default function PrivacyPage() {
   return (
