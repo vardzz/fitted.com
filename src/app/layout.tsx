@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import SiteShell from "@/components/layout/SiteShell";
+import JsonLd from "@/components/seo/JsonLd";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -80,6 +81,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <JsonLd />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
